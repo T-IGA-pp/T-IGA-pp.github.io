@@ -2,10 +2,249 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>T.Igaのポートフォリオ</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #5b6575;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --border: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      padding: 40px 16px 72px;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 36px 32px;
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 1.85rem;
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    p {
+      margin-bottom: 12px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    .list-item {
+      padding: 12px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .list-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .item-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .item-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .skill-card {
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .skill-card h3 {
+      font-size: 0.98rem;
+      margin-bottom: 8px;
+      color: var(--accent);
+    }
+
+    .skill-card ul {
+      padding-left: 18px;
+      font-size: 0.92rem;
+    }
+
+    .skill-card li {
+      margin-bottom: 4px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 32px;
+    }
+
+    @media (max-width: 600px) {
+      header, section {
+        padding: 22px 18px;
+      }
+
+      h1 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
 </head>
 <body>
-  <h1>T.Igaのポートフォリオ</h1>
-  <p>現在作成中です。</p>
+  <div class="container">
+    <header>
+      <span class="badge">Portfolio</span>
+      <h1>T.Igaのポートフォリオ</h1>
+      <p class="subtitle">システム運用・進行管理を軸に、安定稼働と円滑な業務推進に取り組むエンジニア</p>
+    </header>
+
+    <section id="about">
+      <h2>About（自己紹介）</h2>
+      <p>
+        SIerにてシステム運用やプロジェクト進行に関わっています。日常業務の安定稼働を支えることはもちろん、関係者間の認識合わせや課題整理を通じて、現場がスムーズに動ける環境をつくることを大切にしています。
+      </p>
+    </section>
+
+    <section id="career">
+      <h2>Career &amp; Certifications（経歴・資格）</h2>
+      <div class="list-item">
+        <div class="item-title">SIerにおけるシステム運用・進行管理業務</div>
+        <div class="item-meta">実務経験</div>
+        <p>
+          業務システムの定常運用や稼働監視、障害時の切り分け・対応、手順整備、関係者との調整・進捗管理などを担当しています。
+        </p>
+      </div>
+      <div class="list-item">
+        <div class="item-title">IPMA Level D 取得</div>
+        <div class="item-meta">資格</div>
+        <p>
+          プロジェクトマネジメントの基礎知識と実践力を証明する資格を取得しました。日々の進行管理や課題解決にも活かしています。
+        </p>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Skills &amp; Tools（スキル・ツール）</h2>
+      <div class="skill-grid">
+        <div class="skill-card">
+          <h3>システム運用・保守</h3>
+          <ul>
+            <li>稼働監視・定常運用</li>
+            <li>障害切り分け・復旧対応</li>
+            <li>運用手順書の作成・整備</li>
+            <li>関係者調整・進捗管理</li>
+          </ul>
+        </div>
+        <div class="skill-card">
+          <h3>マネジメント・資格</h3>
+          <ul>
+            <li>IPMA Level D</li>
+            <li>スケジュール・課題管理</li>
+            <li>ステークホルダー連携</li>
+          </ul>
+        </div>
+        <div class="skill-card">
+          <h3>OS・自動化・業務ツール</h3>
+          <ul>
+            <li>Linux / Windows 等の運用</li>
+            <li>スクリプト・自動化ツール</li>
+            <li>ドキュメント・表計算ツール</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="works">
+      <h2>Works（制作物・アウトプット）</h2>
+      <div class="list-item">
+        <div class="item-title">ポートフォリオサイト（本サイト）</div>
+        <div class="item-meta">HTML / CSS · GitHub Pages</div>
+        <p>
+          自身の経歴やスキル、関心事を整理してまとめたWebサイトです。学習や制作物の追加に合わせて順次更新していきます。
+        </p>
+      </div>
+      <div class="list-item">
+        <div class="item-title">制作物・学習アウトプット（準備中）</div>
+        <div class="item-meta">Web / Automation</div>
+        <p>
+          業務効率化やWeb制作・プログラミング学習の成果物をこちらに追加していく予定です。
+        </p>
+      </div>
+    </section>
+
+    <section id="interests">
+      <h2>Interests / Hobby（趣味・関心）</h2>
+      <p>
+        最近はDTM（デスクトップミュージック）に関心を持ち、楽曲制作や音作りの試行錯誤を楽しんでいます。システム運用や管理業務とは異なるクリエイティブな領域に触れることで、新しい視点や発想を広げています。
+      </p>
+    </section>
+
+    <footer>
+      <p>&copy; T.Iga</p>
+    </footer>
+  </div>
 </body>
 </html>
