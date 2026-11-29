@@ -135,6 +135,45 @@
       margin-bottom: 4px;
     }
 
+    /* 追加した操作ボタン・埋め込み表示用のスタイル */
+    .action-row {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .js-btn {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .js-btn:hover {
+      opacity: 0.9;
+    }
+
+    .js-status {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .embed-wrap {
+      margin-top: 12px;
+    }
+
+    .embed-wrap iframe {
+      max-width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
     footer {
       text-align: center;
       color: var(--muted);
@@ -159,6 +198,10 @@
       <span class="badge">Portfolio</span>
       <h1>T.Igaのポートフォリオ</h1>
       <p class="subtitle">システム運用・進行管理を軸に、安定稼働と円滑な業務推進に取り組むエンジニア</p>
+      <div class="action-row">
+        <button id="accent-btn" class="js-btn" type="button">アクセントカラー切替</button>
+        <span id="accent-status" class="js-status">現在：ブルー</span>
+      </div>
     </header>
 
     <section id="about">
@@ -225,10 +268,21 @@
       <h2>Works（制作物・アウトプット）</h2>
       <div class="list-item">
         <div class="item-title">ポートフォリオサイト（本サイト）</div>
-        <div class="item-meta">HTML / CSS · GitHub Pages</div>
+        <div class="item-meta">HTML / CSS / JavaScript · GitHub Pages</div>
         <p>
           HTML勉強のついでに書いた、自身の経歴やスキル、関心事を整理してまとめたWebサイトです。
         </p>
+      </div>
+      <div class="list-item">
+        <div class="item-title">OpenProcessing Sketch（p5.js / JavaScript）</div>
+        <div class="item-meta">JavaScript · p5.js</div>
+        <p>
+          OpenProcessing で作成したインタラクティブな映像作品です。
+        </p>
+        <!-- OpenProcessing で保存したスケッチの Embed コード（iframe）に差し替えてください -->
+        <div class="embed-wrap">
+          <iframe src="https://openprocessing.org/sketch/822736/embed/" width="640" height="360"></iframe>
+        </div>
       </div>
     </section>
 
@@ -240,8 +294,29 @@
     </section>
 
     <footer>
-      <p>&copy; T.Iga</p>
+      <p>&copy; <span id="year"></span> T.Iga</p>
     </footer>
   </div>
+
+  <script>
+    // コピーライトの年号を自動更新
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // アクセントカラー（--accent / --accent-soft）の切り替え
+    const accentBtn = document.getElementById("accent-btn");
+    const accentStatus = document.getElementById("accent-status");
+    const palettes = [
+      { label: "ブルー", accent: "#2563eb", soft: "#eff6ff" },
+      { label: "ティール", accent: "#00a0a0", soft: "#e6f7f7" }
+    ];
+    let idx = 0;
+
+    accentBtn.addEventListener("click", () => {
+      idx = (idx + 1) % palettes.length;
+      document.documentElement.style.setProperty("--accent", palettes[idx].accent);
+      document.documentElement.style.setProperty("--accent-soft", palettes[idx].soft);
+      accentStatus.textContent = "現在：" + palettes[idx].label;
+    });
+  </script>
 </body>
 </html>
